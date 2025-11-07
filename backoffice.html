@@ -50,29 +50,36 @@
           <div id="alertArea"></div>
 
           <!-- Page Header -->
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 id="pageTitle">Aggiungi Nuovo Manga</h2>
+          <div
+            class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2"
+          >
+            <h2 id="pageTitle" class="mb-0">Aggiungi Nuovo Manga</h2>
             <a href="index.html" class="btn btn-outline-secondary">
               <i class="bi bi-arrow-left"></i> Torna alla Home
             </a>
           </div>
 
           <!-- Product Form -->
-          <div class="card shadow">
-            <div class="card-body">
+          <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
               <form id="productForm" novalidate>
                 <input type="hidden" id="productId" />
 
                 <div class="mb-3">
-                  <label for="name" class="form-label"
+                  <label for="name" class="form-label fw-semibold"
                     >Nome Manga <span class="text-danger">*</span></label
                   >
-                  <input type="text" class="form-control" id="name" required />
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    id="name"
+                    required
+                  />
                   <div class="invalid-feedback">Il nome è obbligatorio</div>
                 </div>
 
                 <div class="mb-3">
-                  <label for="description" class="form-label"
+                  <label for="description" class="form-label fw-semibold"
                     >Descrizione <span class="text-danger">*</span></label
                   >
                   <textarea
@@ -87,7 +94,7 @@
                 </div>
 
                 <div class="mb-3">
-                  <label for="brand" class="form-label"
+                  <label for="brand" class="form-label fw-semibold"
                     >Casa Editrice <span class="text-danger">*</span></label
                   >
                   <input type="text" class="form-control" id="brand" required />
@@ -97,7 +104,7 @@
                 </div>
 
                 <div class="mb-3">
-                  <label for="imageUrl" class="form-label"
+                  <label for="imageUrl" class="form-label fw-semibold"
                     >URL Immagine <span class="text-danger">*</span></label
                   >
                   <input
@@ -112,8 +119,8 @@
                   >
                 </div>
 
-                <div class="mb-3">
-                  <label for="price" class="form-label"
+                <div class="mb-4">
+                  <label for="price" class="form-label fw-semibold"
                     >Prezzo (€) <span class="text-danger">*</span></label
                   >
                   <input
@@ -129,17 +136,25 @@
                   </div>
                 </div>
 
-                <div class="d-flex gap-2">
-                  <button type="submit" class="btn btn-primary" id="submitBtn">
+                <div class="d-flex gap-2 flex-wrap">
+                  <button
+                    type="submit"
+                    class="btn btn-primary btn-lg"
+                    id="submitBtn"
+                  >
                     <i class="bi bi-check-circle"></i>
                     <span id="submitBtnText">Aggiungi Manga</span>
                   </button>
-                  <button type="button" class="btn btn-secondary" id="resetBtn">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-lg"
+                    id="resetBtn"
+                  >
                     <i class="bi bi-arrow-counterclockwise"></i> Reset
                   </button>
                   <button
                     type="button"
-                    class="btn btn-danger d-none"
+                    class="btn btn-danger btn-lg d-none"
                     id="deleteBtn"
                   >
                     <i class="bi bi-trash"></i> Elimina
@@ -150,10 +165,8 @@
           </div>
 
           <!-- Required Fields Note -->
-          <div class="mt-3">
-            <small class="text-muted"
-              ><span class="text-danger">*</span> Campi obbligatori</small
-            >
+          <div class="mt-3 text-muted">
+            <small><span class="text-danger">*</span> Campi obbligatori</small>
           </div>
         </div>
       </div>

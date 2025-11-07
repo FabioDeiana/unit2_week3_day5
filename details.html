@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="h-100">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="d-flex flex-column h-100">
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
@@ -70,36 +70,36 @@
           </ol>
         </nav>
 
-        <div class="row">
+        <div class="row g-4">
           <div class="col-lg-5">
-            <div class="card shadow-sm">
+            <div class="card shadow-sm border-0">
               <img
                 id="productImage"
                 src=""
-                class="card-img-top"
+                class="card-img-top rounded"
                 alt="Product Image"
               />
             </div>
           </div>
           <div class="col-lg-7">
-            <h1 id="productName" class="display-5 mb-3"></h1>
+            <h1 id="productName" class="display-5 fw-bold mb-3"></h1>
 
             <div class="mb-3">
-              <span class="badge bg-secondary" id="productBrand"></span>
+              <span class="badge bg-secondary fs-6" id="productBrand"></span>
             </div>
 
             <h3 class="text-primary mb-4">
               <strong id="productPrice"></strong>
             </h3>
 
-            <div class="card mb-4">
+            <div class="card mb-4 border-0 bg-light">
               <div class="card-body">
-                <h5 class="card-title">Descrizione</h5>
+                <h5 class="card-title fw-semibold">Descrizione</h5>
                 <p id="productDescription" class="card-text"></p>
               </div>
             </div>
 
-            <div class="d-flex gap-2 flex-wrap">
+            <div class="d-flex gap-2 flex-wrap mb-4">
               <a href="index.html" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left"></i> Torna alla Home
               </a>
@@ -110,10 +110,14 @@
 
             <hr class="my-4" />
 
-            <div class="text-muted small">
-              <p><strong>ID Prodotto:</strong> <span id="productId"></span></p>
-              <p><strong>Creato il:</strong> <span id="createdAt"></span></p>
-              <p>
+            <div class="small text-muted">
+              <p class="mb-2">
+                <strong>ID Prodotto:</strong> <span id="productId"></span>
+              </p>
+              <p class="mb-2">
+                <strong>Creato il:</strong> <span id="createdAt"></span>
+              </p>
+              <p class="mb-0">
                 <strong>Ultimo aggiornamento:</strong>
                 <span id="updatedAt"></span>
               </p>
@@ -125,16 +129,18 @@
       <!-- Error State -->
       <div id="errorState" class="d-none text-center py-5">
         <i class="bi bi-exclamation-triangle display-1 text-danger"></i>
-        <h3 class="mt-3">Errore nel caricamento</h3>
+        <h3 class="mt-4">Errore nel caricamento</h3>
         <p class="text-muted">
           Non è stato possibile caricare i dettagli del manga.
         </p>
-        <a href="index.html" class="btn btn-primary mt-3">Torna alla Home</a>
+        <a href="index.html" class="btn btn-primary mt-3">
+          <i class="bi bi-house"></i> Torna alla Home
+        </a>
       </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-4 mt-5">
+    <footer class="bg-dark text-white py-4 mt-auto">
       <div class="container text-center">
         <p class="mb-0">
           &copy; 2025 Crudazon Manga Shop. Tutti i diritti riservati.

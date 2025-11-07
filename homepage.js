@@ -49,10 +49,10 @@ function displayProducts(products) {
 
 function createProductCard(product) {
   const col = document.createElement("div")
-  col.className = "col-md-6 col-lg-4 col-xl-3"
+  col.className = "col-sm-6 col-md-4 col-lg-3"
 
   col.innerHTML = `
-        <div class="card h-100 shadow-sm product-card">
+        <div class="card h-100 shadow-sm border-0 product-card">
             <img src="${
               product.imageUrl
             }" class="card-img-top product-img" alt="${product.name}" 
@@ -61,25 +61,25 @@ function createProductCard(product) {
                 <span class="badge bg-secondary align-self-start mb-2">${
                   product.brand
                 }</span>
-                <h5 class="card-title">${product.name}</h5>
+                <h5 class="card-title fw-semibold">${product.name}</h5>
                 <p class="card-text text-muted small flex-grow-1">${truncateText(
                   product.description,
                   100
                 )}</p>
                 <div class="mt-3">
-                    <h4 class="text-primary mb-3">${formatCurrency(
+                    <h4 class="text-primary fw-bold mb-3">${formatCurrency(
                       product.price
                     )}</h4>
-                    <div class="d-flex gap-2">
+                    <div class="d-grid gap-2">
                         <a href="details.html?id=${
                           product._id
-                        }" class="btn btn-primary btn-sm flex-grow-1">
+                        }" class="btn btn-primary btn-sm">
                             <i class="bi bi-eye"></i> Dettagli
                         </a>
                         <a href="backoffice.html?id=${
                           product._id
-                        }" class="btn btn-warning btn-sm">
-                            <i class="bi bi-pencil"></i>
+                        }" class="btn btn-outline-warning btn-sm">
+                            <i class="bi bi-pencil"></i> Modifica
                         </a>
                     </div>
                 </div>

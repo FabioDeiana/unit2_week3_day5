@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="h-100">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="d-flex flex-column h-100">
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
@@ -43,9 +43,9 @@
     </nav>
 
     <!-- Hero Section -->
-    <div class="hero-section bg-primary text-white py-5">
+    <div class="bg-primary bg-gradient text-white py-5">
       <div class="container text-center">
-        <h1 class="display-4">Benvenuto su Crudazon Manga</h1>
+        <h1 class="display-4 fw-bold">Benvenuto su Crudazon Manga</h1>
         <p class="lead">La tua destinazione per i migliori manga</p>
       </div>
     </div>
@@ -75,16 +75,16 @@
       <!-- Empty State -->
       <div id="emptyState" class="text-center py-5 d-none">
         <i class="bi bi-inbox display-1 text-muted"></i>
-        <h3 class="mt-3">Nessun manga disponibile</h3>
+        <h3 class="mt-4">Nessun manga disponibile</h3>
         <p class="text-muted">Aggiungi il primo manga dal Back Office</p>
-        <a href="backoffice.html" class="btn btn-primary mt-3"
-          >Vai al Back Office</a
-        >
+        <a href="backoffice.html" class="btn btn-primary mt-3">
+          <i class="bi bi-plus-circle"></i> Vai al Back Office
+        </a>
       </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-4 mt-5">
+    <footer class="bg-dark text-white py-4 mt-auto">
       <div class="container text-center">
         <p class="mb-0">
           &copy; 2025 Crudazon Manga Shop. Tutti i diritti riservati.
