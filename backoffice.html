@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Back Office - Crudazon Manga</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-book"></i> Crudazon Manga
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="backoffice.html">Back Office</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <!-- Alert Area -->
+          <div id="alertArea"></div>
+
+          <!-- Page Header -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 id="pageTitle">Aggiungi Nuovo Manga</h2>
+            <a href="index.html" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left"></i> Torna alla Home
+            </a>
+          </div>
+
+          <!-- Product Form -->
+          <div class="card shadow">
+            <div class="card-body">
+              <form id="productForm" novalidate>
+                <input type="hidden" id="productId" />
+
+                <div class="mb-3">
+                  <label for="name" class="form-label"
+                    >Nome Manga <span class="text-danger">*</span></label
+                  >
+                  <input type="text" class="form-control" id="name" required />
+                  <div class="invalid-feedback">Il nome è obbligatorio</div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="description" class="form-label"
+                    >Descrizione <span class="text-danger">*</span></label
+                  >
+                  <textarea
+                    class="form-control"
+                    id="description"
+                    rows="4"
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback">
+                    La descrizione è obbligatoria
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="brand" class="form-label"
+                    >Casa Editrice <span class="text-danger">*</span></label
+                  >
+                  <input type="text" class="form-control" id="brand" required />
+                  <div class="invalid-feedback">
+                    La casa editrice è obbligatoria
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="imageUrl" class="form-label"
+                    >URL Immagine <span class="text-danger">*</span></label
+                  >
+                  <input
+                    type="url"
+                    class="form-control"
+                    id="imageUrl"
+                    required
+                  />
+                  <div class="invalid-feedback">Inserisci un URL valido</div>
+                  <small class="form-text text-muted"
+                    >Esempio: https://example.com/image.jpg</small
+                  >
+                </div>
+
+                <div class="mb-3">
+                  <label for="price" class="form-label"
+                    >Prezzo (€) <span class="text-danger">*</span></label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="price"
+                    step="0.01"
+                    min="0"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    Il prezzo deve essere un numero positivo
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <i class="bi bi-check-circle"></i>
+                    <span id="submitBtnText">Aggiungi Manga</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="resetBtn">
+                    <i class="bi bi-arrow-counterclockwise"></i> Reset
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger d-none"
+                    id="deleteBtn"
+                  >
+                    <i class="bi bi-trash"></i> Elimina
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Required Fields Note -->
+          <div class="mt-3">
+            <small class="text-muted"
+              ><span class="text-danger">*</span> Campi obbligatori</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="confirmModalTitle">Conferma azione</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body" id="confirmModalBody">
+            Sei sicuro di voler procedere?
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Annulla
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmActionBtn">
+              Conferma
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="backoffice.js"></script>
+  </body>
+</html>
